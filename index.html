@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build Culture – prueba de diseño</title>
+
+  <!-- Google Fonts: Lexend Giga y Kanit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Lexend+Giga:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Estilos solo de esta página de prueba */
+    .prueba { padding-block: var(--esp-4); display: grid; gap: var(--esp-4); }
+    .muestras { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-2); }
+    .muestra { height: 64px; border-radius: 12px; font-size: var(--texto-xs); padding: 6px; }
+    .fila { display: flex; flex-wrap: wrap; gap: var(--esp-2); align-items: center; }
+    h1.titulo { font-family: var(--fuente-titulo); font-size: var(--texto-hero); letter-spacing: 0.06em; margin: 0; }
+    .nombre-modelo { font-family: var(--fuente-producto); font-weight: 700; font-style: italic; font-size: var(--texto-xl); margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="barra-anuncio">Pedidos por WhatsApp · Envíos a todo Costa Rica</div>
+
+  <main class="contenedor prueba">
+    <h1 class="titulo">TODOS LOS SETS</h1>
+
+    <section>
+      <span class="etiqueta etiqueta--roja">NUESTROS MODELOS MÁS VENDIDOS</span>
+      <span class="etiqueta etiqueta--amarilla">EXPLORA LAS COLECCIONES</span>
+    </section>
+
+    <section>
+      <p class="nombre-modelo">German 911 Carrera</p>
+      <p>Texto de cuerpo en Kanit: 379 piezas, 1-2 horas de construcción, escala 1:24.</p>
+    </section>
+
+    <section class="fila">
+      <span class="estado estado--disponible">Disponible</span>
+      <span class="estado estado--pocas">Quedan 2</span>
+      <span class="estado estado--agotado">Agotado</span>
+    </section>
+
+    <section class="fila">
+      <a class="boton boton--rojo" href="#">Pedir por WhatsApp</a>
+      <a class="boton boton--borde" href="#">Ver detalles</a>
+      <a class="boton boton--rojo" href="#" aria-disabled="true">Agotado</a>
+    </section>
+
+    <section class="tarjeta" style="padding: var(--esp-5); text-align:center;">Tarjeta gris (aquí irá el render)</section>
+
+    <section class="muestras">
+      <div class="muestra" style="background:var(--rojo);color:#fff">rojo</div>
+      <div class="muestra" style="background:var(--rojo-oscuro);color:#fff">rojo-oscuro</div>
+      <div class="muestra" style="background:var(--amarillo)">amarillo</div>
+      <div class="muestra" style="background:var(--amarillo-suave)">amarillo-suave</div>
+      <div class="muestra" style="background:var(--amarillo-fondo)">amarillo-fondo</div>
+      <div class="muestra" style="background:var(--negro);color:#fff">negro</div>
+      <div class="muestra" style="background:var(--negro-suave);color:#fff">negro-suave</div>
+      <div class="muestra" style="background:var(--gris-tarjeta)">gris-tarjeta</div>
+      <div class="muestra" style="background:var(--gris-texto);color:#fff">gris-texto</div>
+    </section>
+  </main>
+</body>
+</html>

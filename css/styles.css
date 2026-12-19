@@ -1,0 +1,173 @@
+/* ==========================================================
+   BUILD CULTURE – Sistema de diseño
+   Todo lo que define el "look" vive en :root.
+   Cambiar un valor aquí lo cambia en toda la web.
+   ========================================================== */
+
+/* ---------- Fuente local: Pattanakarn ----------
+   Los nombres de archivo deben coincidir con los que guardes en /fonts.
+   Conviértelos a .woff2 y revisa la licencia de uso web. */
+@font-face {
+  font-family: "Pattanakarn";
+  src: url("../fonts/Pattanakarn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pattanakarn";
+  src: url("../fonts/Pattanakarn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pattanakarn";
+  src: url("../fonts/Pattanakarn-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ----- Colores de marca ----- */
+  --rojo: #C60000;
+  --rojo-oscuro: #8F0000;        /* hover / pulsado (provisional) */
+  --amarillo: #FFCC00;
+  --amarillo-suave: #FFE680;     /* degradados (provisional) */
+  --amarillo-fondo: #FFF8D6;     /* fondos de sección (provisional) */
+  --negro: #000000;
+  --negro-suave: #1C1C1C;        /* banners oscuros (provisional) */
+  --gris-tarjeta: #E6E6E6;       /* fondo de las fotos de producto (provisional) */
+  --gris-texto: #5C5C5C;
+  --blanco: #FFFFFF;
+
+  /* ----- Estado de producto ----- */
+  --estado-disponible: #1E7B34;
+  --estado-pocas: #B35C00;
+  --estado-agotado: #5C5C5C;
+
+  /* ----- Tipografías (roles por confirmar) ----- */
+  --fuente-titulo: "Lexend Giga", "Arial Black", sans-serif;   /* títulos anchos */
+  --fuente-producto: "Pattanakarn", "Kanit", sans-serif;        /* nombres de modelo */
+  --fuente-cuerpo: "Kanit", system-ui, sans-serif;              /* texto y botones */
+
+  /* ----- Escala de texto (móvil primero) ----- */
+  --texto-xs: 0.8125rem;   /* 13px, mínimo para letra pequeña */
+  --texto-s: 0.9375rem;    /* 15px */
+  --texto-m: 1rem;         /* 16px */
+  --texto-l: 1.25rem;
+  --texto-xl: 1.5rem;
+  --texto-hero: 1.75rem;
+
+  /* ----- Radios ----- */
+  --radio-tarjeta: 20px;
+  --radio-banner: 24px;
+  --radio-boton: 10px;
+  --radio-etiqueta: 3px;
+
+  /* ----- Espaciado ----- */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 1rem;
+  --esp-4: 1.5rem;
+  --esp-5: 2.5rem;
+  --esp-6: 4rem;
+
+  --ancho-max: 1100px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--texto-m);
+  line-height: 1.5;
+  color: var(--negro);
+  background: var(--blanco);
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--rojo);
+  outline-offset: 2px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--esp-3);
+}
+
+/* ---------- Barra amarilla ---------- */
+.barra-anuncio {
+  background: var(--amarillo);
+  color: var(--negro);
+  text-align: center;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  padding: var(--esp-2) var(--esp-3);
+}
+
+/* ---------- Etiquetas de sección (tipo sticker) ---------- */
+.etiqueta {
+  display: inline-block;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: var(--esp-1) var(--esp-2);
+  border-radius: var(--radio-etiqueta);
+}
+.etiqueta--roja { background: var(--rojo); color: var(--blanco); }
+.etiqueta--amarilla { background: var(--amarillo); color: var(--negro); }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 48px;                 /* tamaño cómodo para el dedo */
+  padding: 0 var(--esp-4);
+  border: 2px solid transparent;
+  border-radius: var(--radio-boton);
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--texto-m);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton--rojo { background: var(--rojo); color: var(--blanco); }
+.boton--rojo:hover { background: var(--rojo-oscuro); }
+.boton--borde { border-color: var(--negro); color: var(--negro); background: transparent; }
+.boton--borde:hover { background: var(--negro); color: var(--blanco); }
+.boton[aria-disabled="true"] { background: var(--gris-tarjeta); color: var(--gris-texto); pointer-events: none; }
+
+/* ---------- Tarjeta de producto (base) ---------- */
+.tarjeta {
+  background: var(--gris-tarjeta);
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+}
+
+/* ---------- Estado del producto ---------- */
+.estado {
+  display: inline-block;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  padding: 2px var(--esp-2);
+  border-radius: 999px;
+  color: var(--blanco);
+}
+.estado--disponible { background: var(--estado-disponible); }
+.estado--pocas { background: var(--estado-pocas); }
+.estado--agotado { background: var(--estado-agotado); }
