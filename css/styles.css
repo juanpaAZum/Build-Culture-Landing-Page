@@ -9,20 +9,6 @@
    Conviértelos a .woff2 y revisa la licencia de uso web. */
 @font-face {
   font-family: "Pattanakarn";
-  src: url("../fonts/Pattanakarn-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Pattanakarn";
-  src: url("../fonts/Pattanakarn-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Pattanakarn";
   src: url("../fonts/Pattanakarn-BoldItalic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;

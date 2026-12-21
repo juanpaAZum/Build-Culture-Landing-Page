@@ -1,0 +1,32 @@
+[
+  {
+    "id": "white-supra-mk4-a80",
+    "nombre": "White Supra MK4 A80",
+    "coleccion": "JDM",
+    "lema": "The ten-second car",
+    "descripcion": "Nuestro nuevo lanzamiento es una build que remarca a la perfección la silueta del Supra A80, el rey definitivo del JDM, un ícono RWD biturbo por excelencia. Recreado pieza por pieza, en color blanco mate, disfruta de la captura de detalles precisos en cada proporción recreada a la medida que se reconocen instantáneamente.",
+    "piezas": 268,
+    "tiempoArmado": "1 - 2 horas",
+    "color": "Blanco mate",
+    "stock": 3,
+    "precio": 12500,
+    "fotos": 4,
+    "manual": "manuales/white-supra-mk4-a80.pdf",
+    "destacado": true
+  },
+  {
+    "id": "rough-widebody-930-black",
+    "nombre": "Rough Widebody 930 - Black",
+    "coleccion": "Euro",
+    "lema": "Forged by kashiwa artisans",
+    "descripcion": "Un tributo a los emblemáticos automóviles modificados en la ciudad de Kashiwa, Japón 🇯🇵 en la década de los años 2000. El Rough Widebody 930 es un homenaje a la cultura automotriz bávaro-japonesa, con un diseño áspero y agresivo que refleja la necesidad constante de escapar del molde tradicional.",
+    "piezas": 312,
+    "tiempoArmado": "1 - 2 horas",
+    "color": "Negro",
+    "stock": 3,
+    "precio": 13000,
+    "fotos": 4,
+    "manual": "manuales/rough-widebody-930-black.pdf",
+    "destacado": true
+  }
+]
