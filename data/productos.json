@@ -28,5 +28,20 @@
     "fotos": 4,
     "manual": "manuales/rough-widebody-930-black.pdf",
     "destacado": true
+  },
+  {
+    "id": "gray-skyline-gtr-r34",
+    "nombre": "Gray Skyline GTR-R34",
+    "coleccion": "JDM",
+    "lema": "GODZILLA RETURNS",
+    "descripcion": "El GTR-R34 es un ícono del JDM, con un diseño agresivo y una potencia inigualable, godzilla regresó en la década de los años 2000 a revolucionar la escena urbana y las modificaciones en motores de la época. Esta versión en color gris es una representación a detalle del legendario vehículo.",
+    "piezas": 325,
+    "tiempoArmado": "1 - 2 horas",
+    "color": "Gris Nardo",
+    "stock": 3,
+    "precio": 13000,
+    "fotos": 4,
+    "manual": "manuales/gray-skyline-gtr-r34.pdf",
+    "destacado": true
   }
 ]

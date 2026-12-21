@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preguntas frecuentes | Build Culture</title>
+  <meta name="description" content="Respuestas sobre pedidos, envíos, pagos y qué incluye cada set de Build Culture.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;0,600;0,700;1,700&family=Lexend+Giga:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <h1 class="banner-titulo">PREGUNTAS FRECUENTES</h1>
+
+    <div class="contenedor pagina-contenido">
+
+      <!-- Para agregar una pregunta: copia un bloque <details> completo y cambia el texto -->
+      <div class="faq">
+
+        <details class="acordeon">
+          <summary>¿Cómo hago mi pedido?</summary>
+          <div class="acordeon__texto">
+            <p>Elige tu modelo en el catálogo y toca “Pedir por WhatsApp”. Te respondemos para confirmar que está disponible, el pago y la entrega.</p>
+          </div>
+        </details>
+
+        <details class="acordeon">
+          <summary>¿Qué incluye la caja?</summary>
+          <div class="acordeon__texto">
+            <!-- REVISAR: confirma que el contenido coincide con tu empaque final -->
+            <p>Todas las piezas del modelo en bolsas pequeñas, guardadas dentro de una bolsa con cierre, junto con el manual de armado impreso y un sticker de la marca. Todo viene en una caja de Build Culture.</p>
+          </div>
+        </details>
+
+        <details class="acordeon">
+          <summary>¿Cómo funcionan los envíos?</summary>
+          <div class="acordeon__texto">
+            <!-- REVISAR: agrega tiempos de entrega o retiro en persona si aplica -->
+            <p>Enviamos a todo Costa Rica. Al hacer tu pedido por WhatsApp te confirmamos el costo del envío según tu ubicación y el peso del paquete, y el tiempo estimado de entrega.</p>
+          </div>
+        </details>
+
+        <details class="acordeon">
+          <summary>¿Qué métodos de pago aceptan?</summary>
+          <div class="acordeon__texto">
+            <!-- REVISAR: actualiza esta lista cuando agregues tarjeta o PayPal -->
+            <p>Por ahora aceptamos SINPE Móvil y transferencia bancaria. Te damos los datos para pagar cuando confirmamos tu pedido por WhatsApp.</p>
+          </div>
+        </details>
+
+        <details class="acordeon">
+          <summary>¿Qué hago si me falta una pieza o recibí una defectuosa?</summary>
+          <div class="acordeon__texto">
+            <!-- REVISAR: define aquí tu política (reposición de piezas, plazo, etc.) -->
+            <p>Escríbenos por WhatsApp con el nombre del modelo y una foto de la pieza o del problema, y te ayudamos a resolverlo.</p>
+          </div>
+        </details>
+
+        <details class="acordeon">
+          <summary>¿Dónde encuentro el manual de mi set?</summary>
+          <div class="acordeon__texto">
+            <p>En la página de <a href="manuales.html">Manuales</a>. Busca tu modelo y descarga el PDF.</p>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="faq-contacto">
+        <p>¿No encuentras tu respuesta? Escríbenos.</p>
+        <a class="boton boton--rojo" id="faq-whatsapp" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/faq.js" defer></script>
+</body>
+</html>

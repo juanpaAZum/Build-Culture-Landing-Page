@@ -1,0 +1,158 @@
+/* ==========================================================
+   BUILD CULTURE – Páginas de la Fase 3
+   Manuales, preguntas frecuentes y 404.
+   Se carga después de styles.css y componentes.css.
+   ========================================================== */
+
+.pagina-contenido {
+  padding-block: var(--esp-4) var(--esp-5);
+}
+.pagina-contenido > p.intro {
+  margin: 0 0 var(--esp-4);
+  max-width: 60ch;
+}
+
+/* ---------- Manuales: buscador ---------- */
+.buscador { margin-bottom: var(--esp-4); }
+.buscador label {
+  display: block;
+  margin-bottom: var(--esp-2);
+  font-weight: 600;
+}
+.buscador input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 var(--esp-3);
+  border: 2px solid var(--negro);
+  border-radius: var(--radio-boton);
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--texto-m);
+  font-weight: 500;
+}
+.buscador input::placeholder { color: var(--gris-texto); }
+.buscador__conteo {
+  margin: var(--esp-2) 0 0;
+  color: var(--gris-texto);
+  font-size: var(--texto-s);
+}
+
+/* ---------- Manuales: resultados ---------- */
+.manuales {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.manual {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: var(--esp-3);
+  align-items: center;
+  padding: var(--esp-3);
+  border-radius: var(--radio-tarjeta);
+  background: var(--gris-tarjeta);
+}
+.manual__foto {
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--blanco);
+}
+.manual__foto img { width: 100%; height: 100%; object-fit: cover; }
+.manual__nombre {
+  margin: var(--esp-1) 0 0;
+  font-size: var(--texto-m);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.manual__acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+.manual__acciones .boton { flex: 1 1 140px; }
+.manual__pendiente {
+  margin: 0;
+  color: var(--gris-texto);
+  font-size: var(--texto-s);
+}
+
+@media (min-width: 768px) {
+  .manual { grid-template-columns: 88px 1fr auto; }
+  .manual__foto { width: 88px; height: 88px; }
+  .manual__acciones { grid-column: auto; flex-wrap: nowrap; }
+  .manual__acciones .boton { flex: 0 0 auto; }
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq { border-top: 1px solid #BDBDBD; }
+.acordeon { border-bottom: 1px solid #BDBDBD; }
+.acordeon summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  min-height: 60px;
+  padding: var(--esp-2) 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.acordeon summary::-webkit-details-marker { display: none; }
+.acordeon summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--rojo);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.acordeon[open] summary::after { content: "−"; }
+.acordeon__texto { padding-bottom: var(--esp-3); }
+.acordeon__texto p { margin: 0 0 var(--esp-2); max-width: 65ch; }
+
+.faq-contacto {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+  padding: var(--esp-4);
+  border-radius: var(--radio-banner);
+  background: var(--negro-suave);
+  color: var(--blanco);
+}
+.faq-contacto p { margin: 0; font-weight: 600; }
+
+/* ---------- 404 ---------- */
+.pagina-404 {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-3);
+  padding-block: var(--esp-6);
+  text-align: center;
+}
+.pagina-404__codigo {
+  margin: 0;
+  color: var(--rojo);
+  font-family: var(--fuente-titulo);
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.pagina-404 h1 {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-l);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.pagina-404 p { margin: 0; max-width: 40ch; }
+.pagina-404__botones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-2); }
