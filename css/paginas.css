@@ -66,7 +66,7 @@
 .manual__nombre {
   margin: var(--esp-1) 0 0;
   font-size: var(--texto-m);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.25;
 }
 .manual__acciones {

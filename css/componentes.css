@@ -85,7 +85,7 @@ a:hover > .hero__texto .boton--claro {
   display: block;
   padding: var(--esp-3) 0;
   border-top: 1px solid rgba(255, 255, 255, 0.18);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 }
 .header__menu a[aria-current="page"] { color: var(--amarillo); }
@@ -102,7 +102,7 @@ a:hover > .hero__texto .boton--claro {
   .header__menu { display: block; flex-basis: auto; order: 0; }
   .header__menu ul { display: flex; align-items: center; gap: var(--esp-4); padding: 0; }
   .header__menu a { padding: var(--esp-2) 0; border-top: 0; }
-  .header__menu a.boton { margin-top: 0; padding: 0 var(--esp-4); }
+  .header__menu a.boton { margin-top: 0; padding: 0 var(--esp-4); font-weight: 600;}
 }
 
 /* ==========================================================
@@ -353,7 +353,7 @@ a:hover > .hero__texto .boton--claro {
   line-height: 1.25;
   text-transform: uppercase;
 }
-.tarjeta-producto__precio { margin: var(--esp-1) 0 0; font-weight: 700; }
+.tarjeta-producto__precio { margin: var(--esp-1) 0 0; font-weight: 500; }
 .tarjeta-producto--agotado img { filter: grayscale(1); opacity: 0.65; }
 .tarjeta-producto:hover .tarjeta-producto__nombre { color: var(--rojo); }
 
@@ -407,7 +407,7 @@ a:hover > .hero__texto .boton--claro {
 
 .producto__nombre { font-size: var(--texto-hero); }
 .producto__lema { margin: 0; color: var(--gris-texto); font-style: italic; }
-.producto__precio { margin: var(--esp-1) 0 0; font-size: var(--texto-xl); font-weight: 700; }
+.producto__precio { margin: var(--esp-1) 0 0; font-size: var(--texto-xl); font-weight: 500; }
 
 .specs {
   display: grid;

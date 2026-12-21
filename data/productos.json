@@ -12,7 +12,8 @@
     "precio": 12500,
     "fotos": 4,
     "manual": "manuales/white-supra-mk4-a80.pdf",
-    "destacado": true
+    "destacado": true,
+    "proporcion": "3:4"
   },
   {
     "id": "rough-widebody-930-black",

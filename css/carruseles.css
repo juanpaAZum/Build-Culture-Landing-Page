@@ -1,0 +1,222 @@
+/* ==========================================================
+   BUILD CULTURE – Carruseles
+   Carrusel del inicio, galería del producto y visor de zoom.
+   Se carga DESPUÉS de componentes.css y reemplaza sus reglas del
+   carrusel (hero) y de la galería.
+   ========================================================== */
+
+/* ---------- Carrusel del inicio ----------
+   Cada diapositiva se CENTRA al detenerse, así cada una tiene su propia
+   posición (esto es lo que hace que flechas y puntos funcionen siempre). */
+.hero__pista {
+  --ancho-slide: min(86vw, 440px);
+  padding-inline: calc((100% - var(--ancho-slide)) / 2);
+  scroll-padding-inline: 0;
+  scroll-snap-type: x mandatory;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hero__slide {
+  flex: 0 0 var(--ancho-slide);
+  scroll-snap-align: center;
+}
+.hero__slide img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.hero__flecha:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Mientras se arrastra con el mouse se desactiva el "imán" del scroll */
+.arrastrando {
+  scroll-snap-type: none !important;
+  cursor: grabbing !important;
+}
+.arrastrando a { pointer-events: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__pista,
+  .galeria__pista { cursor: grab; }
+}
+
+/* ---------- Galería del producto ---------- */
+.galeria { display: grid; gap: var(--esp-2); }
+.galeria__marco { position: relative; }
+
+.galeria__pista {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  border-radius: var(--radio-tarjeta);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.galeria__pista::-webkit-scrollbar { display: none; }
+
+.galeria__slide {
+  flex: 0 0 100%;
+  aspect-ratio: var(--proporcion, 1 / 1);   /* viene del campo "proporcion" del JSON */
+  scroll-snap-align: center;
+  background: var(--gris-tarjeta);
+}
+.galeria__zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.galeria__zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;       /* nunca recorta la foto */
+  -webkit-user-drag: none;
+}
+
+.galeria__flecha {
+  display: none;
+  position: absolute;
+  top: calc(50% - 24px);
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 2px solid var(--negro);
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--negro);
+  cursor: pointer;
+}
+.galeria__flecha--ant { left: var(--esp-2); }
+.galeria__flecha--sig { right: var(--esp-2); }
+.galeria__flecha:hover { background: var(--negro); color: var(--blanco); }
+.galeria__flecha:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .galeria__flecha { display: grid; }
+}
+
+.galeria__lupa {
+  position: absolute;
+  top: var(--esp-2);
+  right: var(--esp-2);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--negro);
+  pointer-events: none;
+}
+.galeria__contador {
+  position: absolute;
+  left: var(--esp-2);
+  bottom: var(--esp-2);
+  padding: 2px var(--esp-2);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--blanco);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Miniaturas: UNA sola fila con scroll horizontal (ya no se apilan) */
+.galeria__miniaturas {
+  position: relative;
+  display: flex;
+  gap: var(--esp-2);
+  overflow-x: auto;
+  padding-bottom: var(--esp-1);
+  scrollbar-width: thin;
+}
+.galeria__miniaturas .miniatura {
+  flex: 0 0 72px;
+  width: 72px;
+}
+
+/* ---------- Visor de zoom (pantalla completa) ---------- */
+.visor {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.95);
+  color: var(--blanco);
+}
+.visor::backdrop { background: rgba(0, 0, 0, 0.95); }
+
+.visor__escenario {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto;
+  padding: 64px var(--esp-2) 72px;
+  overscroll-behavior: contain;
+}
+.visor__img {
+  margin: auto;                 /* centra la foto y permite desplazarse cuando hay zoom */
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 2 * var(--esp-2));
+  max-height: calc(100vh - 136px);
+  max-height: calc(100dvh - 136px);
+  background: var(--gris-tarjeta);
+  cursor: zoom-in;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.visor__escenario--zoom .visor__img {
+  max-width: none;
+  max-height: none;
+  width: min(220vw, 1600px);
+  cursor: zoom-out;
+}
+.visor__escenario--arrastrando .visor__img { cursor: grabbing; }
+
+.visor__boton {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--blanco);
+  cursor: pointer;
+}
+.visor__boton:disabled { opacity: 0.3; cursor: default; }
+.visor__cerrar { top: var(--esp-2); right: var(--esp-2); }
+.visor__flecha { top: calc(50% - 24px); }
+.visor__flecha--ant { left: var(--esp-2); }
+.visor__flecha--sig { right: var(--esp-2); }
+
+.visor__info {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 var(--esp-2) 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: 0;
+  font-size: var(--texto-xs);
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+.visor__contador { font-weight: 500; }

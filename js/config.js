@@ -12,7 +12,7 @@ const CONFIG = {
   instagram: "buildculturestore",
 
   // Texto de la barra amarilla
-  anuncio: "Pedidos por WhatsApp e Instagram· Envíos a todo Costa Rica",
+  anuncio: "Pedidos por WhatsApp e Instagram · Envíos a todo Costa Rica",
 
   // Frase de la portada
   frase: {

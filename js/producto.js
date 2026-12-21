@@ -35,15 +35,6 @@
   const fotos = [];
   for (let i = 1; i <= cantidadFotos; i++) fotos.push(rutaFoto(p, i));
 
-  const miniaturas = cantidadFotos > 1
-    ? '<div class="galeria__miniaturas" role="group" aria-label="Fotos del modelo">' +
-        fotos.map(function (ruta, i) {
-          return '<button class="miniatura" type="button" data-indice="' + i + '" aria-label="Ver foto ' + (i + 1) + '"' +
-            (i === 0 ? ' aria-current="true"' : "") + '><img src="' + ruta + '" alt="" width="200" height="200" loading="lazy"></button>';
-        }).join("") +
-      "</div>"
-    : "";
-
   const parrafos = String(p.descripcion || "").split(/\n+/).map(function (t) {
     return "<p>" + esc(t) + "</p>";
   }).join("");
@@ -60,12 +51,7 @@
 
   contenedor.className = "producto";
   contenedor.innerHTML =
-    '<div class="producto__galeria">' +
-      '<div class="tarjeta galeria__principal">' +
-        '<img id="foto-principal" src="' + fotos[0] + '" alt="' + esc(p.nombre) + ', foto 1" width="1000" height="1000" fetchpriority="high">' +
-      "</div>" +
-      miniaturas +
-    "</div>" +
+    '<div class="producto__galeria galeria" id="galeria"></div>' +
 
     '<div class="producto__resumen">' +
       '<span class="etiqueta etiqueta--amarilla">' + esc(p.coleccion) + "</span>" +
@@ -90,15 +76,6 @@
       botonInstagram +
     "</div>";
 
-  // Cambiar la foto principal al tocar una miniatura
-  const principal = document.getElementById("foto-principal");
-  contenedor.querySelectorAll(".miniatura").forEach(function (boton) {
-    boton.addEventListener("click", function () {
-      const i = Number(boton.dataset.indice);
-      principal.src = fotos[i];
-      principal.alt = p.nombre + ", foto " + (i + 1);
-      contenedor.querySelectorAll(".miniatura").forEach(function (b) { b.removeAttribute("aria-current"); });
-      boton.setAttribute("aria-current", "true");
-    });
-  });
+  // Galería deslizable con visor de zoom (js/galeria.js)
+  iniciarGaleria(document.getElementById("galeria"), fotos, p);
 })();
